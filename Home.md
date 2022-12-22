@@ -1,14 +1,70 @@
-Welcome to the ANN4j wiki!
-
-
 <p align="center">
 <img width="600" align="center" src="https://user-images.githubusercontent.com/83284294/205426515-b272d188-2902-42d7-aa79-defdf3f073f7.png">
 </p>
 
+---
+
+### ANN4j - Artificial Neural Networks for Java
+
+ANN4j is a java package that provides Object oriented Neural Networks for making _Explainable Networks_. Object Oriented Network structure is helpful for observing each and every element the model. This package is developed for XAI research and development.
 
 
-This package provides Object oriented Neural Networks for making _Explainable Networks_. Object Oriented Network structure is helpful for observing each and every element the model. This package is developed for XAI research and development.
+## READ COMPLETE DOCUMENTATION [HERE](https://aatmaj-zephyr.github.io/ANN4jwiki/)
 
+## Table of Contents
+
+- [About](#about)
+  - [Features](#features)
+- [Usage](#usage)
+  - [Download](#download)
+  - [Requirements and Dependancies](#requirements-and-dependancies)
+- [Design](#design)
+   - [Class Diagram](#class-diagram)
+   - [Clases and Methods](https://aatmaj-zephyr.github.io/ANN4jwiki/)
+   - [Design Patterns](#design-patterns)
+- [Training](#training)
+  - [Parameters](#setting-parameters)
+  - [Training the Model](#training-the-model)
+  - [Evaluating the model](#evaluating-the-model)
+  - [Explanable AI](#xai)
+  - [Observable Methods](#observable-methods)
+  - [Output](#output)
+- [Data Format](#data-format)
+   - [Default Format](#default-format)
+   - [Other Format](#file-rendering-for-other-formats)
+      - [Constructor](#constructor)
+      - [Getting Input](#getting-input)
+      - [Getting Label](#getting-label)
+      - [Getting Input Neuron values](#getting-input-neuron-values)
+      - [Getting Output Neuron values](#getting-output-neuron-values)
+      - [Getting prediction from the output neurons](#getting-prediction-from-the-output-neurons)
+      - [Restarting the FileReader](#restarting-the-file)
+- [Documentation](#documentation) 
+    -[Examples](#examples)
+    - [Other Resources](#other-resources)
+- [ANN4j Community](#ann4j-community)
+	- [Raising an issue](#raising-an-issue)
+  - [Asking for help](#asking-for-help)
+  - [Community](#community)
+  - [Contributing](#contributing)
+  - [Help spread the word](#help-spread-the-word)
+  - [Cite](#citing-this-package-for-research-work)
+- [License](#license)
+
+___
+
+### About
+
+
+##### ANN4j - Creating observable object-oriented neural networks for better Explainable AI.
+ANN4j is a java package that provides object oriented functionality to neural networks. It implements multilayer perceptrons in java by using Objects instead of matrix multiplications. Every neuron is treated as a seperate object. While this kind of implementation is highly inefficiant when compared to matrix multiplications, this implementation will help research in the fields of Explainable AI. Explainable AI aims at making the model interpretable. By pausing and observing the neural net at different stages, researchers can study neural networks more efficiantly. Indivisual observable interfaces are more easy to observe then matrices. Operations which are difficult to perform on matrices can be performed more easily using this technique.
+
+#### Features 
+- Observable implementation for Artificial Neural Networks (ANN)
+- XAI method for relevance propagation
+- Stochastic/batch gradient descent
+- No hardcoded implementations lets researchers change the parameters as they want.
+- Plug and play mnist type data. Other Data files can be handeled via extension
 
 ### Usage
 
@@ -19,8 +75,27 @@ This package provides Object oriented Neural Networks for making _Explainable Ne
 The package can be imported after download.
  `import ann4j.*;`
 
-#### Requirements and Dependencies
+#### Requirements and Dependancies
 None. This package is made using 100% Pure Java. The java package requires java 5.0+. No other requirements are required. Recommended to use the latest version of Java. [Java download link](https://www.java.com/download/ie_manual.jsp)
+
+#### Design
+
+Exaustive information can be found on our [wiki](https://aatmaj-zephyr.github.io/ANN4jwiki/)
+
+#### Class Diagram
+
+<img width="1371" alt="image" src="https://user-images.githubusercontent.com/83284294/208302425-951e57e9-d389-42e1-81e2-aa54148cc21e.png">
+
+#### Classes and Methods
+<img width="588" alt="image" src="https://user-images.githubusercontent.com/83284294/208826148-f679c611-dac5-4f87-997a-cd024f0376b5.png">
+
+
+#### Design patterns
+
+- Strategy Pattern - NeuronBehaviour
+- Observer pattern - NeuronObserver
+- Template pattern - Trainer
+- Singleton Pattern - NeuronBehaviour concrete classes
 
 ### Training
 #### Setting parameters
@@ -163,7 +238,33 @@ In ANN4j, every neuron is an object of its own. Every Neuron can be observed by 
    ```java
    	connection.getWeight();
    ```
+#### Output
+Output can be seen in the file specified by the parameter class. The write class can be used to write any user defined Strings to the file.
 
+```java
+    Writer.write();
+```
+
+This is an example of the output generated by training and observing a neuron.
+
+```
+Training accuracy in epoch 0 is 10.66891891891892
+Testing accuracy 28.92892892892893
+The neuron 31 in layer 1 has been updated by forward propagation
+Neuron #31 has activation 6.567825572210979E-4
+
+The neuron 31 in layer 1 has been updated by forward propagation
+Neuron #31 has activation 0.003181628304117291
+
+Testing accuracy 28.93314651721377
+The neuron 0 in layer 2 has been updated by forward propagation
+Neuron #0 has activation 0.25373727956231534
+
+The neuron 0 in layer 2 has been updated by forward propagation
+Neuron #0 has activation 0.7220061457959416
+
+Testing accuracy 28.94736842105263
+```
 
 ### Data format
 
@@ -185,8 +286,17 @@ Example
 Here the image 2 is represented as an array of 28*28 pixels each value represents pixel activation.
 
 
+Some datasets to test the package on (without extending mnist file reader)
+
+1) [MNIST Handwritten database](https://www.kaggle.com/datasets/oddrationale/mnist-in-csv)
+2) [MNIST extended chracter database](https://www.nist.gov/itl/products-and-services/emnist-dataset) and [Kaggle link](https://www.kaggle.com/datasets/crawford/emnist)
+3) [MNIST fashion data set](https://www.kaggle.com/datasets/zalando-research/fashionmnist)
+4) [Kannada MNIST](https://www.kaggle.com/competitions/Kannada-MNIST/data)
+
+
 References 
-- [Kaggle](https://www.kaggle.com/datasets/oddrationale/mnist-in-csv)
+- [About MNIST database](https://en.wikipedia.org/wiki/MNIST_database)
+
 - [Preparing MNIST data](https://visualstudiomagazine.com/articles/2022/02/01/preparing-mnist-image-data-text-files.aspx#:~:text=The%20MNIST%20Modified%20National%20Institute,integer%20between%200%20and%20255)
 
 
@@ -259,8 +369,19 @@ Creates a new instance of the file reader and starts all over again.
     public void restart()
 ````
 
+#### Setting the file reader
 
-### Examples
+After the file reader custom class had been made, it can be passed to the parameter class using the methods
+
+```java
+    public static void setTrainingFileReader(InputFileReader inputFileReader);
+    public static void setTestingFileReader(InputFileReader inputFileReader){
+```
+
+### Documentation
+Please visit the documentation wiki page https://aatmaj-zephyr.github.io/ANN4jwiki/
+
+#### Examples
 
 - Example code https://github.com/Aatmaj-Zephyr/ANN4j/blob/main/Main.java
 - Sample output https://github.com/Aatmaj-Zephyr/ANN4j/blob/3721148ec24371bf095e1394fe39fc471f391466/output.txt
@@ -286,14 +407,32 @@ For asking for clarification on any topic, raise an question issue [here](https:
 
 - [Discussions](https://github.com/Aatmaj-Zephyr/ANN4j/discussions)
 - [Wiki](https://github.com/Aatmaj-Zephyr/ANN4j/wiki)
+- [Documentation](https://aatmaj-zephyr.github.io/ANN4jwiki/)
 
 #### Contributing
 Please read the contributing guidelines [here](https://github.com/Aatmaj-Zephyr/ANN4j/blob/main/CONTRIBUTING.md).
 Everyone is free to contribute to this project. 
 
+#### Help spread the word
+Are you using ANN4j in your research or project? If so, please let me know and I may add a link to your project or application and your logo to this repository. Also please consider starring this repository and following me.
+
+#### Citing this package for research work
+You can cite this repository using the following bibtex entry. Please update the date.
+
+```
+@misc{AatmajZephyr21:online,
+author = {Aatmaj Mhatre},
+title = {Aatmaj-Zephyr/ANN4j: Artificial Neural Networks for Java This package provides Object oriented Neural Networks for making Explainable Networks. Object Oriented Network structure is helpful for observing each and every element the model. This package is developed for XAI research and development.},
+howpublished = {\url{https://github.com/Aatmaj-Zephyr/ANN4j}},
+month = {},
+year = {},
+note = {(Accessed on <date>)}
+}
+```
+
 ### License
 
-[License notice](https://github.com/Aatmaj-Zephyr/ANN4j/blob/main/LICENSE)]
+[License notice](https://github.com/Aatmaj-Zephyr/ANN4j/blob/main/LICENSE)
 
 ```
 MIT License
